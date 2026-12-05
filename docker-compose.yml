@@ -1,0 +1,13 @@
+services:
+  seal-ledger:
+    build: .
+    container_name: seal-ledger
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      DB_PATH: /app/data/seal-ledger.db
+      LEDGER_PASSCODE: ${LEDGER_PASSCODE:-5200}
+    volumes:
+      - ./data:/app/data
